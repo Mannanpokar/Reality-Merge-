@@ -1,0 +1,698 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+body {
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Background Video */
+#background-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  opacity: 0.7;
+}
+
+/* Glassmorphism Container with Animated Glowing Border */
+.container {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 30px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  width: 768px;
+  max-width: 100%;
+  min-height: 480px;
+  border: 2px solid rgb(7, 195, 237);
+  box-shadow: inset 0 0 20px rgba(0,238,255,0.8) ;
+  animation: borderGlow 3s ease-in-out infinite;
+}
+
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(0,238,255,0.3); }
+  50% { border-color: rgba(0,238,255,0.7); }
+}
+
+/* Headings and Text */
+.container h1 {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(0,238,255,0.8);
+  transition: text-shadow 0.3s ease;
+}
+
+.container p,
+.container a {
+  color: #fff;
+  transition: text-shadow 0.3s ease;
+}
+
+.container p {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.3px;
+  margin: 20px 0;
+}
+
+.container span {
+  font-size: 12px;
+}
+
+.container a {
+  font-size: 13px;
+  text-decoration: none;
+  margin: 15px 0 10px;
+}
+
+/* Button Style */
+.container button {
+  background: linear-gradient(135deg, #00eaff, #0077ff);
+  color: #fff;
+  font-size: 16px;
+  padding: 12px 50px;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(0,119,255,0.5);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 6px 15px rgba(0,119,255,0.5); }
+  50% { box-shadow: 0 8px 25px rgba(0,119,255,0.8); }
+  100% { box-shadow: 0 6px 15px rgba(0,119,255,0.5); }
+}
+
+.container button:hover {
+  transform: scale(1.05);
+}
+
+/* Remove glowing effect on placeholder; set simple color */
+::placeholder {
+  color: #ffffff;
+}
+
+/* Form Layout */
+.container form {
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 40px;
+  height: 100%;
+}
+
+.container input {
+  background-color: rgba(238,238,238,0.6);
+  border: none;
+  margin: 8px 0;
+  padding: 10px 15px;
+  font-size: 13px;
+  border-radius: 8px;
+  width: 100%;
+  outline: none;
+  color: #fcf6f6; /* Neon blue text */
+  transition: all 0.3s ease;
+}
+
+.container input:focus {
+  box-shadow: 0 0 8px rgba(0,238,255,0.8);
+}
+
+/* Password Container */
+.password-container {
+  position: relative;
+  width: 100%;
+  margin: 8px 0;
+}
+
+.password-container input {
+  width: 100%;
+  padding-right: 45px;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #fff;
+  font-size: 20px;
+}
+
+/* Add new styles for modal toggle password */
+.toggle-password-modal {
+  position: absolute;
+  top: 55%;
+  right: 5px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #fff;
+  font-size: 14px;
+  width: 20px;
+  height: 20px;
+}
+
+.toggle-password i {
+  font-size: 13px;  /* Add this line to make the icon larger */
+}
+
+/* Forgot Password Toggle Button Style */
+.toggle-password-forgot {
+    position: absolute;
+    right: -20px;
+    top: calc(100% + 20px);/* Adjust this value to maintain spacing from the input */
+    left: 30px; /* Increase this value to move toggle more to the left */
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #fff;
+    font-size: 14px;
+    z-index: 10;
+}
+.toggle-password-forgot i {
+    font-size: 15px;  /* Add this line to make the icon larger */
+}
+
+/* Password Info Styles */
+.password-info {
+  position: absolute;
+  right: -23px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: help;
+  color: #ffffff;
+  font-size: 20px;  /* Increase this value for larger icon */
+}
+
+.password-info i {
+  font-size: 15px;  /* Add this line to make the icon larger */
+}
+
+.info-tooltip {
+  position: absolute;
+  right: -10px;
+  top: calc(100% + 10px);
+  background: rgba(0, 0, 0, 0.95);
+  padding: 15px;
+  border-radius: 12px;
+  width: 250px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(58, 190, 249, 0.2);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.password-info:hover .info-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Forgot Password Info Circle Style */
+.password-info-forgot {
+  position: absolute;
+  right: -17px;  /* Adjust this to maintain spacing from the toggle */
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: help;
+  color: #ffffff;
+  font-size: 15px;  /* Keep this smaller for forgot password modal */
+  z-index: 10;
+}
+
+.password-info-forgot .info-tooltip {
+  position: absolute;
+  right: -10px;
+  top: calc(100% + 10px);
+  background: rgba(0, 0, 0, 0.95);
+  padding: 15px;
+  border-radius: 12px;
+  width: 250px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(58, 190, 249, 0.2);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.password-info-forgot:hover .info-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  margin: 8px 0;
+  color: #fff;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.info-item i {
+  margin-right: 10px;
+  transition: all 0.3s ease;
+}
+
+.info-item.valid {
+  color: #00ff88;
+}
+
+.info-item.invalid {
+  color: #ff4d4d;
+}
+
+.info-item.valid i {
+  color: #00ff88;
+}
+
+.info-item.invalid i {
+  color: #ff4d4d;
+}
+
+.text-success {
+  color: #00ff88;
+}
+
+.text-danger {
+  color: #ff4d4d;
+}
+
+/* Info tooltip arrow */
+.info-tooltip::before {
+  content: '';
+  position: absolute;
+  right: 15px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  transform: rotate(45deg);
+  border-top: 1px solid rgba(58, 190, 249, 0.2);
+  border-left: 1px solid rgba(58, 190, 249, 0.2);
+}
+
+/* Media query for responsive design */
+@media (max-width: 768px) {
+  .info-tooltip {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    top: calc(100% + 15px);
+  }
+
+  .info-tooltip::before {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+  }
+}
+
+/* Error Message */
+.form-error {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #ff4d4d;
+  text-align: center;
+}
+
+/* Modal Styling */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.8);
+}
+
+.modal-content {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 30px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  border: #3ABEF9 2px solid;
+  margin: 15% auto;
+  padding: 20px;
+  width: 300px;
+  border-radius: 10px;
+  text-align: center;
+  color: rgba(0,238,255,0.8);
+  box-shadow: 0 0 20px rgba(0,238,255,0.8);
+  box-shadow: 0 0 20px rgba(0,238,255,0.8);
+
+  position: relative;
+  animation: modalIn 0.5s ease-out;
+}
+
+@keyframes modalIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-content input {
+  background-color: rgba(238,238,238,0.6);
+  border: none;
+  margin: 8px 0;
+  padding: 10px 15px;
+  font-size: 13px;
+  border-radius: 8px;
+  width: 100%;
+  outline: none;
+  color: #fcf6f6; /* Neon blue text */
+  transition: all 0.3s ease;
+}
+
+.model-content input:focus {
+  box-shadow: 0 0 8px rgba(0,238,255,0.8);
+}
+
+.modal-content button {
+  font-size: 12px;
+  padding: 10px 40px;
+  background: linear-gradient(135deg, #00eaff, #0077ff);
+  border: none;
+  border-radius: 50px;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: transform 0.3s ease;
+}
+
+.modal-content button:hover {
+  transform: scale(1.05);
+}
+
+.close {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.805);
+  cursor: pointer;
+}
+
+.error-message {
+  font-size: 12px;
+  color: #ff4d4d;
+  margin-top: 10px;
+}
+
+/* Toggle Forms Styles */
+.form-container {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transition: all 0.6s ease-in-out;
+}
+
+.sign-in {
+  left: 0;
+  width: 50%;
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+  pointer-events: auto;
+}
+.container.active .sign-in {
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sign-up {
+  left: 0;
+  width: 50%;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+  pointer-events: none;
+}
+.container.active .sign-up {
+  transform: translateX(100%);
+  opacity: 1;
+  z-index: 5;
+  pointer-events: auto;
+  animation: move 0.6s;
+}
+
+@keyframes move {
+  0%, 49.99% { opacity: 0; z-index: 1; }
+  50%, 100% { opacity: 1; z-index: 5; }
+}
+
+/* Toggle Panel Animation */
+@keyframes slideIn {
+  from { transform: translateX(-50px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.toggle-panel {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 30px;
+  text-align: center;
+  top: 0;
+  transform: translateX(0);
+  transition: all 0.6s ease-in-out;
+  animation: slideIn 0.6s;
+}
+
+.toggle-left {
+  transform: translateX(-200%);
+}
+.container.active .toggle-left {
+  transform: translateX(0);
+}
+
+.toggle-right {
+  right: 0;
+  transform: translateX(0);
+}
+.container.active .toggle-right {
+  transform: translateX(200%);
+}
+
+/* Toggle Container */
+.toggle-container {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transition: all 0.6s ease-in-out;
+  border-radius: 150px 0 0 100px;
+  z-index: 1000;
+}
+.container.active .toggle-container {
+  transform: translateX(-100%);
+  border-radius: 0 150px 100px 0;
+}
+
+/* Toggle Background */
+.toggle {
+  background: linear-gradient(to right, #3572ef, #3abef9);
+  color: #fff;
+  height: 100%;
+  position: relative;
+  left: -100%;
+  width: 200%;
+  transform: translateX(0);
+  transition: all 0.6s ease-in-out;
+}
+.container.active .toggle {
+  transform: translateX(50%);
+}
+
+/* Notification (Toast) Styles */
+#notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(0,238,255,0.9);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 3000;
+}
+
+#notification.error {
+  background: rgba(255,77,77,0.9);
+}
+
+#notification.success {
+  background: rgba(0,238,255,0.9);
+}
+
+/* Loading Screen */
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.loading-screen.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.loading-content {
+    position: relative;
+    width: 400px;
+    text-align: center;
+}
+
+.loading-logo {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 30px;
+    position: relative;
+    animation: logoFloat 3s ease-in-out infinite;
+}
+
+.loading-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 20px #3ABEF9);
+    position: relative;
+    z-index: 2;
+}
+
+.loader-ring {
+    position: absolute;
+    inset: -15px;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    border-top-color: #3ABEF9;
+    border-right-color: #00ff88;
+    animation: ringRotate 2s linear infinite;
+}
+
+.loader-ring-inner {
+    position: absolute;
+    inset: -8px;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    border-top-color: #ff00ff;
+    border-left-color: #3ABEF9;
+    animation: ringRotate 1.5s linear infinite reverse;
+}
+
+@keyframes ringRotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+    font-family: 'Transformers', sans-serif;
+    font-size: 24px;
+    color: #fff;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeInOut 2s ease-in-out infinite;
+}
+
+.loading-progress {
+    width: 300px;
+    height: 4px;
+    background: rgba(58, 190, 249, 0.1);
+    border-radius: 2px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #3ABEF9, #00ff88);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+    position: relative;
+}
+
+@keyframes logoFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.loading-particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #3ABEF9;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #3ABEF9;
+    animation: particleFloat 3s linear infinite;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) translateX(50px);
+        opacity: 0;
+    }
+}

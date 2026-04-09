@@ -1,0 +1,1516 @@
+/*------------  
+  Background  
+------------*/
+body {
+  background-color: #161A30; /* Fallback color */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  position: relative;
+}
+
+/* Add background overlay with image */
+.bg-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('./Images/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: -1;
+}
+
+.bg-overlay.show {
+  opacity: 1;
+}
+
+.bg-overlay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(22, 26, 48, 0.7);
+}
+
+/* Add an overlay to ensure text readability */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(22, 26, 48, 0.7); /* Semi-transparent overlay */
+  z-index: 0;
+}
+
+/*--------------------------  
+  Load Font - Transformers  
+--------------------------*/
+@font-face {
+  font-family: 'Outfit', sans-serif;
+  src: url("Fonts/Transformers.ttf");
+}
+
+/*-------  
+  Title  
+-------*/
+.title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 100px;
+  text-align: center;
+  background: linear-gradient(175deg, #76a2f3 25%, #f0ece50a 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 50%;
+  margin-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 45px; /* Space between Reality and Merge */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.6s ease;
+  z-index: 1;
+  pointer-events: none; /* Initially not clickable */
+  cursor: default;
+}
+
+.title:hover {
+  opacity: 0.8;
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+}
+
+.title span:first-child {
+  margin-bottom: 0px; /* Adjust Reality position */
+}
+
+.title-animate {
+  flex-direction: row;
+  gap: 0px;
+  font-size: 50px;
+  margin-bottom: 0px;
+  top:  0px;
+  left: -20px;
+  transform: translate(0, 0);
+  opacity: 0.5;
+  transition: all 0.6s ease;
+  pointer-events: auto !important; /* Make clickable when in corner */
+  cursor: pointer;
+}
+
+.title-animate-reverse {
+  flex-direction: column;
+  gap: 120px;
+  font-size: 100px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.5;
+}
+
+.title-animate:hover {
+  opacity: 0.8;
+  transform: translate(0, 0) scale(1.05);
+}
+
+/*---------------------------  
+  Chatbot Input Box Styling  
+---------------------------*/
+#model-container {
+    position: fixed;
+    top: 50%;
+    right: -7%; /* Initial position on the right */
+    transform: translateY(-50%);
+    width: 400px;
+    height: 500px;
+    background: transparent;
+    border: none;
+    overflow: visible;
+    z-index: 2;
+    will-change: transform;
+    perspective: 1000px;
+    transition: none; /* Remove default transition */
+}
+
+/* Remove the automatic transition for chat input animation */
+.chat-input-animate ~ #model-container {
+    right: auto;
+    left: 20%; /* Changed from 15% to 5% to move more to the left */
+    transform: translateY(-50%);
+}
+
+#3d-canvas {
+    width: 100%;
+    height: 100%;
+}
+
+/* Remove .model-controls as we don't need those buttons anymore */
+.model-controls {
+    display: none;
+}
+
+/* Update chat container margin to accommodate model */
+.chat-container {
+    display: block; /* Show container initially */
+    width: 800px;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 20px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    min-height: 100px; /* Ensure minimum height */
+    margin-right: 350px;
+}
+
+/*---------------------------------  
+  Chat Input Field (Single Line)  
+---------------------------------*/
+/* Adjusting the Chat Input Field */
+.chat-input {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 750px; /* Fixed width */
+  background: #31304D;
+  border: 1px solid #B6BBC4;
+  border-radius: 12px;
+  outline: none;
+  color: #F0ECE5;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  min-height: 30px;
+  max-height: 60px;
+  height: 30px;
+  line-height: 20px;
+  padding: 13px 100px 10px 30px; /* Adjust padding to accommodate icons */
+  resize: none;
+  overflow-y: auto;
+  transition: all 0.6s ease;
+  box-shadow: 0px 2px 10px 10px rgb(255, 255, 255);
+  z-index: 1000; /* Higher z-index to ensure it's clickable */
+  pointer-events: auto !important; /* Explicitly enable pointer events */
+  visibility: visible !important; /* Ensure textbox is always visible */
+  display: flex;
+  align-items: center;
+  white-space: pre-wrap; /* Allow text to wrap and preserve line breaks */
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.chat-input::placeholder {
+  line-height: 30px; /* Center placeholder vertically */
+  display: flex;
+  align-items: center;
+  color: #ffffffac; /* Placeholder color */
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  opacity: 0.7; /* Placeholder opacity */
+  transition: opacity 0.3s ease;
+}
+
+.chat-input:focus::placeholder {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Reset styles for initial state */
+.chat-input:not(.chat-input-animate) {
+  width: 700px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.chat-input-animate {
+  position: fixed;
+  top: 82.5%;
+  bottom: 80px;
+  left: 3%; /* Moved from 50% to 45% to shift left */
+  transform: translateX(-50%);
+  width: calc(800px - 100px); /* Match the original width */
+  transition: all 0.3s ease;
+  pointer-events: auto !important;
+}
+
+.chat-input-animate-reverse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+}
+
+/* Chat Bubbles */
+.chat-bubbles-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px;
+  height: calc(100% - 100px); /* Adjust for input box height */
+  overflow-y: auto;
+  margin-bottom: 60px;
+  background: transparent !important;
+  position: absolute;
+  right: 40%;
+  top: 45%;
+  transform: translate(50%, -50%);
+  z-index: 1;
+  width: 800px;
+  max-height: 550px;
+  scroll-behavior: smooth;
+}
+
+.chat-bubble {
+  max-width: 70%;
+  padding: 15px 20px;
+  border-radius: 18px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+  white-space: pre-wrap;
+  word-break: break-word;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: slideUpFade 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+}
+
+@keyframes slideUpFade {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.chat-bubble.user {
+  background: linear-gradient(135deg, rgba(182, 187, 196, 0.9), rgba(150, 155, 165, 0.9));
+  color: #111;
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+  margin-left: auto;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+.chat-bubble.ai {
+  background: linear-gradient(135deg, rgba(49, 48, 77, 0.8), rgba(22, 26, 48, 0.8));
+  color: #F0ECE5;
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+  margin-right: auto;
+  border: 1px solid rgba(58, 190, 249, 0.3);
+  box-shadow: 0 4px 15px rgba(58, 190, 249, 0.15);
+}
+
+/* Error Message Styling */
+.chat-bubble.error {
+  background: #ff4444;
+  color: white;
+  align-self: center;
+  border-radius: 12px;
+  max-width: 90%;
+  text-align: center;
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+/* Loading Animation */
+.chat-bubble.loading {
+  background: #31304D;
+  color: #F0ECE5;
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.loading-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.loading-dots span {
+  width: 8px;
+  height: 8px;
+  background: #F0ECE5;
+  border-radius: 50%;
+  animation: pulse 1s infinite;
+}
+
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+/*-----------------  
+  Buttons Section  
+-----------------*/
+.buttons-container {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  z-index: 10;
+  padding: 0 5px;
+  transition: all 0.3s ease;
+  pointer-events: auto !important;
+  z-index: 1001;
+}
+
+.buttons-container:not(.animate) {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.chat-input-animate + .buttons-container {
+  position: fixed;
+  right: calc(36% - 320px); /* Adjust to follow textbox */
+  bottom: -3px;
+  transform: none;
+  top: auto;
+}
+
+/*-----------------  
+  Buttons Styling  
+-----------------*/
+.attachmentButton, .sendButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* Add styles for stop button */
+.sendButton img.stop {
+    filter: brightness(0) saturate(100%) invert(23%) sepia(83%) saturate(7076%) hue-rotate(356deg) brightness(94%) contrast(121%);
+    animation: pulse-red 2s infinite;
+}
+
+/* Add stop button styles */
+.sendButton.stop .icon {
+    filter: invert(14%) sepia(89%) saturate(6197%) hue-rotate(358deg) brightness(97%) contrast(115%);
+    animation: pulse-red 1.5s infinite;
+}
+
+@keyframes pulse-red {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Update Send/Stop button styles */
+.sendButton {
+    position: relative;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 5px;
+}
+
+.sendButton img {
+    width: 25px;
+    height: 25px;
+    transition: all 0.3s ease;
+}
+
+.sendButton.stop img {
+    filter: brightness(0) saturate(100%) invert(23%) sepia(83%) saturate(7076%) hue-rotate(356deg) brightness(94%) contrast(121%);
+    animation: pulse-red 1.5s infinite;
+}
+
+@keyframes pulse-red {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/*--------------  
+  Button Icons  
+--------------*/
+.icon {
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+  filter: brightness(0.8);
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+
+.icon:hover {
+  transform: scale(1.1);
+  filter: brightness(1);
+}
+
+/*------------
+  Scroll Bar
+------------*/
+/* Custom Scrollbar for WebKit Browsers (Chrome, Safari) */
+.chat-input::-webkit-scrollbar,
+.chat-bubbles-container::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+  background-color: transparent;
+}
+
+.chat-input::-webkit-scrollbar-thumb,
+.chat-bubbles-container::-webkit-scrollbar-thumb {
+  background: rgba(182, 187, 196, 0.4);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.chat-input::-webkit-scrollbar-thumb:hover,
+.chat-bubbles-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(182, 187, 196, 0.7);
+}
+
+.chat-input::-webkit-scrollbar-track,
+.chat-bubbles-container::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
+
+/* Custom Scrollbar for Firefox */
+.chat-input,
+.chat-bubbles-container {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(182, 187, 196, 0.4) transparent;
+}
+
+/* Hide scrollbar when not scrolling but keep functionality */
+.chat-bubbles-container:not(:hover)::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.chat-bubbles-container:not(:hover) {
+  scrollbar-color: transparent transparent;
+}
+
+/* Remove old scrollbar styles */
+.chat-input::-webkit-scrollbar,
+.chat-bubbles-container::-webkit-scrollbar {
+  background: transparent;
+}
+
+.chat-input::-webkit-scrollbar-track,
+.chat-bubbles-container::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 0;
+}
+
+/*------------------------
+  Sidebar (Vertical Bar)  
+------------------------*/
+.sidebar {
+  position: fixed;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  background: #31304D;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  box-shadow: 2px 0px 10px #000000;
+  border: 1px solid #B6BBC4;
+  z-index: 1002;
+  pointer-events: auto !important;
+}
+
+/* sidebar Icons */
+.sidebarButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Icon Styling */
+.sidebarButton img {
+  width: 30px;
+  height: 30px;
+  filter: brightness(0.8);
+  transition: transform 0.2s ease-in-out, filter 0.2s;
+}
+
+.sidebarButton:hover img {
+  transform: scale(1.1);
+  filter: brightness(1);
+}
+
+/*------------------------
+  Chat History Panel
+------------------------*/
+/* Update History Panel styles */
+.history-panel {
+    position: fixed;
+    left: 70px;
+    top: 50%;
+    transform: translateY(-50%) translateX(-20px);
+    width: 300px;
+    max-height: 80vh;
+    background: rgba(49, 48, 77, 0.95);
+    border: 1px solid #3ABEF9;
+    border-radius: 15px;
+    padding: 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1010;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    display: block !important;
+}
+
+.history-panel.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(-50%) translateX(0);
+    left: 90px;
+}
+
+.history-panel h2 {
+    color: #3ABEF9;
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.history-topic-section {
+    margin-bottom: 20px;
+    padding-right: 5px;
+    position: relative;
+}
+
+.history-topic-header {
+    color: #3ABEF9;
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(58, 190, 249, 0.3);
+    margin-bottom: 10px;
+    word-wrap: break-word;
+}
+
+/* Update History Item Styles */
+.history-item {
+    position: relative;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    background: rgba(182, 187, 196, 0.1);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    z-index: 1;
+}
+
+.history-topic-section .history-item:hover {
+    transform: scale(1.05);
+    background: rgba(58, 190, 249, 0.2);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+/* Add blur effect to other items when one is hovered */
+.history-topic-section:hover .history-item:not(:hover) {
+    filter: blur(1px);
+    transform: scale(0.98);
+    opacity: 0.7;
+}
+
+/* Smoother transitions */
+.history-item,
+.history-item * {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Enhance preview text on hover */
+.history-item:hover .preview {
+    color: #3ABEF9;
+    -webkit-line-clamp: 3; /* Show more lines on hover */
+    line-clamp: 3; /* Standard property for compatibility */
+}
+
+.history-item:hover .timestamp {
+    color: #F0ECE5;
+}
+
+.history-content {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.history-item .timestamp {
+    font-size: 12px;
+    color: #B6BBC4;
+    margin-bottom: 5px;
+}
+
+.history-item .preview {
+    color: #F0ECE5;
+    font-size: 14px;
+    line-height: 1.4;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2; /* Standard property for compatibility */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.delete-history {
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    color: #B6BBC4;
+    padding: 5px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: all 0.2s ease;
+    margin-left: 5px;
+}
+
+.delete-history:hover {
+    opacity: 1;
+    color: #ff4444;
+}
+
+/* History Panel Scrollbar */
+.history-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.history-panel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.history-panel::-webkit-scrollbar-thumb {
+    background-color: rgba(58, 190, 249, 0.4);
+    border-radius: 3px;
+}
+
+.history-panel::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(58, 190, 249, 0.6);
+}
+
+/* Profile Panel Styles */
+.profile-panel {
+    width: 300px;
+    background: rgba(49, 48, 77, 0.95);
+    border: 1px solid #3ABEF9;
+    border-radius: 15px;
+    padding: 20px;
+    color: #F0ECE5;
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    background: #3ABEF9;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    color: #31304D;
+}
+
+.profile-name {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.profile-email {
+    font-size: 14px;
+    color: #B6BBC4;
+    margin-bottom: 20px;
+}
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    background: rgba(58, 190, 249, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #3ABEF9;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #B6BBC4;
+}
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.profile-actions button {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    transition: all 0.3s ease;
+}
+
+#editProfileBtn {
+    background: #3ABEF9;
+    color: #31304D;
+}
+
+#signOutBtn {
+    background: rgba(105, 103, 103, 0.2);
+    color: #f9f9f9;
+}
+
+.profile-actions button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* Profile Panel */
+.profile-panel {
+    position: fixed;
+    left: 90px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 300px;
+    background: rgba(49, 48, 77, 0.95);
+    border: 1px solid #3ABEF9;
+    border-radius: 15px;
+    padding: 20px;
+    color: #F0ECE5;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.profile-panel.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(10px);
+}
+
+/* Update Panel Styles */
+.history-panel,
+.profile-panel {
+    position: fixed;
+    left: 70px; /* Start more to the left */
+    top: 50%;
+    transform: translateY(-50%) translateX(-20px);
+    width: 300px;
+    background: rgba(49, 48, 77, 0.95);
+    border: 1px solid #3ABEF9;
+    border-radius: 15px;
+    padding: 20px;
+    color: #F0ECE5;
+    opacity: 0;
+    visibility: hidden;
+    display: block !important; /* Force display */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1010; /* Increase z-index */
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.history-panel.show,
+.profile-panel.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+    pointer-events: auto;
+    left: 90px;
+}
+
+/* Add panel backdrop */
+.panel-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1005;
+    display: block !important;
+}
+
+.panel-backdrop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Add slide animation for panel content */
+.history-panel .history-topic-section,
+.profile-panel .profile-header,
+.profile-panel .profile-stats,
+.profile-panel .profile-actions {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+    transition-delay: 0.1s;
+}
+
+.history-panel.show .history-topic-section,
+.profile-panel.active .profile-header,
+.profile-panel.active .profile-stats,
+.profile-panel.active .profile-actions {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Stagger animations for multiple sections */
+.profile-panel.active .profile-stats {
+    transition-delay: 0.2s;
+}
+
+.profile-panel.active .profile-actions {
+    transition-delay: 0.3s;
+}
+
+/* Voice Controls */
+.voice-controls {
+    position: fixed;
+    top: 20px;
+    right: 350px;
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+}
+
+.voice-controls button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(49, 48, 77, 0.8);
+    border: 1px solid #3ABEF9;
+    color: #F0ECE5;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.voice-controls button:hover {
+    background: rgba(58, 190, 249, 0.2);
+    transform: scale(1.1);
+}
+
+.voice-controls button.active {
+    background: #3ABEF9;
+    color: #31304D;
+}
+
+.voice-controls button i {
+    font-size: 18px;
+}
+
+/* Transcript confirmation UI */
+.transcript-confirm {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(49, 48, 77, 0.95);
+    border: 1px solid #3ABEF9;
+    border-radius: 12px;
+    padding: 15px;
+    z-index: 1000;
+    max-width: 80%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: slideUp 0.3s ease;
+}
+
+.transcript-text {
+    color: #F0ECE5;
+    margin-bottom: 10px;
+    max-height: 100px;
+    overflow-y: auto;
+    font-size: 14px;
+}
+
+.transcript-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.transcript-actions button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.confirm-send {
+    background: #3ABEF9;
+    color: #31304D;
+}
+
+.confirm-edit {
+    background: rgba(182, 187, 196, 0.2);
+    color: #F0ECE5;
+}
+
+.confirm-clear {
+    background: rgba(255, 68, 68, 0.2);
+    color: #ff4444;
+}
+
+.transcript-actions button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translate(-50%, 20px);
+        opacity: 0;
+    }
+    to {
+        transform: translate(-50%, 0);
+        opacity: 1;
+    }
+}
+
+/* Add model message styling */
+.model-message {
+    position: absolute;
+    background: rgba(49, 48, 77, 0.95);
+    color: #F0ECE5;
+    padding: 15px 20px;
+    border-radius: 20px;
+    border: 1px solid #3ABEF9;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    white-space: nowrap;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    pointer-events: none; /* Prevent interaction with message */
+    right: -150%; /* Position to the right of model */
+    top: 35%; /* Align with model's face */
+    transform: translateY(-50%);
+}
+
+/* Update model message styling with separate states */
+.model-message {
+    position: absolute;
+    background: rgba(49, 48, 77, 0.95);
+    color: #F0ECE5;
+    border-radius: 20px;
+    border: 1px solid #3ABEF9;
+    font-family: 'Inter', sans-serif;
+    white-space: nowrap;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+}
+
+/* Greeting message specific styles */
+.model-message.greeting {
+    left: -60%; /* Position to the left of model */
+    right: auto; /* Reset right position */
+    top: 30%;
+    transform: translateY(-50%);
+    min-width: 200px;
+    padding: 20px 25px;
+    font-size: 16px;
+}
+
+/* Update greeting message arrow to point towards model (right) */
+.model-message.greeting::after {
+    content: '';
+    position: absolute;
+    right: -8px; /* Position arrow on right side */
+    left: auto; /* Reset left position */
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 8px 0 8px 8px; /* Point to right */
+    border-style: solid;
+    border-color: transparent transparent transparent #3ABEF9; /* Arrow pointing right */
+}
+
+/* Thinking message specific styles */
+.model-message.thinking {
+    right: -10%; /* Position to the right of model */
+    left: auto;
+    top: 30%;
+    transform: translateY(-50%);
+    white-space: normal;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 120px;
+    padding: 12px 15px;
+    font-size: 14px;
+}
+
+/* Keep thinking message arrow pointing left */
+.model-message.thinking::after {
+    content: '';
+    position: absolute;
+    left: -8px;
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 8px 8px 8px 0; /* Point to left */
+    border-style: solid;
+    border-color: transparent #3ABEF9 transparent transparent;
+}
+
+.model-message.thinking {
+    white-space: normal;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.model-message .loading-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.model-message .loading-dots span {
+    width: 6px;
+    height: 6px;
+    background: #F0ECE5;
+    border-radius: 50%;
+    animation: pulse 1s infinite;
+}
+
+.model-message .loading-dots span:nth-child(2) { 
+    animation-delay: 0.2s; 
+}
+
+.model-message .loading-dots span:nth-child(3) { 
+    animation-delay: 0.4s; 
+}
+
+.model-message::after {
+    content: '';
+    position: absolute;
+    left: 10px; /* Arrow on left side */
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 10px 10px 10px 0; /* Arrow pointing left */
+    border-style: solid;
+    border-color: transparent #3ABEF9 transparent transparent;
+}
+
+/* Add error state for model message */
+.model-message.error {
+    right: -40%; /* Match thinking message position */
+    left: auto;
+    top: 30%;
+    transform: translateY(-50%);
+    white-space: normal;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 120px;
+    padding: 12px 15px;
+    font-size: 14px;
+    background: rgba(255, 68, 68, 0.9);
+    border-color: #ff4444;
+    animation: shake 0.5s ease-in-out;
+}
+
+.model-message.error::after {
+    content: '';
+    position: absolute;
+    left: -8px;
+    right: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 8px 8px 8px 0;
+    border-style: solid;
+    border-color: transparent #ff4444 transparent transparent;
+}
+
+/* Update animation for error state */
+@keyframes shake {
+    0%, 100% { transform: translateX(0) translateY(-50%); }
+    25% { transform: translateX(-10px) translateY(-50%); }
+    75% { transform: translateX(10px) translateY(-50%); }
+}
+
+/* Navigation Modal Styles */
+.navigation-modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(49, 48, 77, 0.95);
+    border: 1px solid #3ABEF9;
+    border-radius: 15px;
+    padding: 25px;
+    width: 90%;
+    max-width: 400px;
+    z-index: 2000;
+    color: #F0ECE5;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.navigation-modal.show {
+    display: block;
+    animation: modalFadeIn 0.3s ease;
+}
+
+.navigation-modal h3 {
+    color: #3ABEF9;
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.navigation-modal p {
+    color: #F0ECE5;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.navigation-modal .confirm-modal-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.navigation-modal button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.navigation-modal button:first-child {
+    background: #3ABEF9;
+    color: #31304D;
+}
+
+.navigation-modal button:last-child {
+    background: rgba(182, 187, 196, 0.2);
+    color: #F0ECE5;
+}
+
+.navigation-modal button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* Delete Confirmation Modal */
+.delete-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: rgba(49, 48, 77, 0.95);
+    border: 1px solid #3ABEF9;
+    border-radius: 15px;
+    padding: 25px;
+    width: 90%;
+    max-width: 400px;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.delete-modal.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.delete-modal-content {
+    text-align: center;
+}
+
+.delete-modal-icon {
+    font-size: 48px;
+    color: #ff4444;
+    margin-bottom: 20px;
+}
+
+.delete-modal-title {
+    color: #F0ECE5;
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.delete-modal-message {
+    color: #B6BBC4;
+    font-size: 16px;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+.delete-modal-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.delete-modal-button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+.delete-modal-button.cancel {
+    background: rgba(182, 187, 196, 0.2);
+    color: #F0ECE5;
+}
+
+.delete-modal-button.delete {
+    background: rgba(255, 68, 68, 0.2);
+    color: #ff4444;
+    border: 1px solid rgba(255, 68, 68, 0.3);
+}
+
+.delete-modal-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.delete-modal-button.delete:hover {
+    background: rgba(255, 68, 68, 0.3);
+}
+
+/* Remove confirmation modal styles since we're using traditional prompt */
+.confirmation-modal,
+.confirmation-content,
+.confirmation-icon,
+.confirmation-buttons {
+    display: none !important;
+}
+
+/* Add styles for image overlay */
+.image-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.image-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.image-overlay img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 8px;
+    object-fit: contain;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.image-overlay.show img {
+    transform: scale(1);
+}
+
+/* Update chat bubble styles for images */
+.chat-bubble img {
+    max-width: 300px;
+    height: auto;
+    border-radius: 8px;
+    margin: 5px 0;
+    transition: transform 0.2s ease;
+}
+
+.chat-bubble img:hover {
+    transform: scale(1.05);
+}
+
+/* Tooltip Styles */
+.sidebarButton {
+    position: relative;
+}
+
+.sidebarButton::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(49, 48, 77, 0.95);
+    color: #F0ECE5;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 1100;
+    border: 1px solid #3ABEF9;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+}
+
+.sidebarButton::after {
+    content: '';
+    position: absolute;
+    left: 52px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: transparent rgba(49, 48, 77, 0.95) transparent transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.sidebarButton:hover::before,
+.sidebarButton:hover::after {
+    opacity: 1;
+    visibility: visible;
+    left: 70px;
+}
+
+.sidebarButton:hover::after {
+    left: 62px;
+}
+
+/* Futuristic Shine Effect on Buttons */
+.icon {
+  position: relative;
+}
+.icon::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+  transform: skewX(-20deg);
+  animation: shine 3s infinite;
+}
+@keyframes shine {
+  0% { left: -100%; }
+  20% { left: 200%; }
+  100% { left: 200%; }
+}

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reality Merge - AI Powered Decisions</title>
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link rel="stylesheet" href="RealityMerge.css">
+  </head>
+  <body>
+    <!-- Live Background -->
+    <video autoplay muted loop id="backgroundVideo">
+      <source src="Videos/RealityMergeLiveBackground.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+
+    <!-- Global Header (Top Left) -->
+    <header class="globalHeader">
+      <a href="RealityMerge.html" class="title">Reality Merge</a>
+      <div class="tagline">Empowering Decisions with AI</div>
+    </header>
+
+    <!-- Navigation Bar (Centered Matte Blur) -->
+    <nav class="navBar">
+      <ul class="navLinks">
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#features">FEATURES</a></li>
+        <li><a href="#aboutUs">ABOUT US</a></li>
+        <li><a href="#team">TEAM</a></li>
+        <li><a href="#contactUs">CONTACT US</a></li>
+      </ul>
+    </nav>
+
+    <!-- Profile Container (Top Right) -->
+    <div class="profileContainer">
+      <div class="profileIcon" id="profileIcon">U</div>
+      <div class="profileDropdown">
+        <div class="profileHeader">
+          <div class="profileAvatar" id="profileAvatar">U</div>
+          <div class="profileName" id="storedProfileName">User</div>
+          <div class="profileEmail" id="storedProfileEmail">user@example.com</div>
+          <div class="profileStatus">Online</div>
+        </div>
+        <div class="profileMenu">
+          <a href="#" class="profileMenuItem" data-action="helpSupport">
+            <i class="fas fa-question-circle"></i>
+            Help & Support
+          </a>
+          <div class="profileDivider"></div>
+          <a href="login.html" class="profileMenuItem">
+            <i class="fas fa-sign-out-alt"></i>
+            Logout
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden file input for profile picture upload (if needed) -->
+    <input type="file" id="editProfilePic" accept="image/png" style="display: none;">
+
+    <!-- Loading Overlay (Futuristic with Netflix-style 3D transition) -->
+    <div id="loadingOverlay">
+      <div class="spinner"></div>
+      <p>Loading...</p>
+    </div>
+
+    <!-- Add this right after the loading overlay and before the HOME section -->
+    <div class="landing-page">
+      <div class="landing-content">
+        <h1 class="landing-title">
+          <span>Reality</span>
+          <span>Merge</span>
+        </h1>
+        <p class="landing-subtitle">Transform Your Decision Making with AI</p>
+        <button class="landing-button" onclick="scrollToContent()">Get Started</button>
+      </div>
+    </div>
+
+    <!-- HOME Section -->
+    <section id="home" class="section homeSection scrollAnimate">
+      <div class="homeCard">
+        <p class="homeCardQuestion">Struggling to Decide?</p>
+        <p class="homeCardQuestion">We’ve Got You!!</p>
+        <p class="homeCardDescription">
+          In a world where decisions shape success, Reality Merge empowers individuals and businesses with AI‐driven insights to make the smartest choices.
+        </p>
+        <p class="homeCardDescription">
+          Our platform leverages advanced data analytics, real‐time simulations, and predictive modeling to evaluate multiple outcomes, reducing risks and maximizing opportunities.
+        </p>
+        <p class="homeCardDescription">
+          Using cutting‐edge artificial intelligence, Reality Merge processes complex data sets and provides actionable insights tailored to your needs.
+        </p>
+        <p class="homeCardDescription">
+          Whether you're navigating business strategies, financial planning, or everyday decision‐making, our AI‐powered system ensures that every choice you make is backed by intelligent analysis.
+        </p>
+        <p class="homeCardDescription">
+          Step into the future of decision‐making with Reality Merge – where AI meets human intuition to create a smarter, data‐driven world.
+        </p>
+        <button class="newTryNowButton" id="tryNowBtn" onclick="handleTryNowClick()">
+          Try Now
+        </button>
+      </div>
+    </section>
+
+    <!-- FEATURES Section -->
+    <section id="features" class="section featuresSection scrollAnimate">
+      <div class="featuresQuestion">
+        What makes Reality Merge so powerful?
+        <br>
+        Check out the features!!
+      </div>
+      <div class="featuresCard">
+        <div class="featuresCardBox">
+          <div class="featuresCardBefore">
+            <div class="feature">AI Powered Decision Making</div>
+            <div class="featuresCardAfter">
+              <div class="featureDescription">AI Powered Decision Making</div>
+              <p>
+                Reality Merge uses advanced artificial intelligence to analyze your options and suggest the best decision by comparing multiple outcomes.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="featuresCardBox">
+          <div class="featuresCardBefore">
+            <div class="feature">Predictive Insights</div>
+            <div class="featuresCardAfter">
+              <div class="featureDescription">Predictive Insights</div>
+              <p>
+                Making choices becomes easier when you can predict their consequences. Reality Merge simulates different outcomes and gives you a clear vision of potential results, helping you make confident, risk‐free decisions.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="featuresCardBox">
+          <div class="featuresCardBefore">
+            <div class="feature">User‐Friendly Interface</div>
+            <div class="featuresCardAfter">
+              <div class="featureDescription">User‐Friendly Interface</div>
+              <p>
+                Our simple, interactive design allows anyone to make AI‐powered decisions with just a few clicks.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="featuresCardBox">
+          <div class="featuresCardBefore">
+            <div class="feature">Fast &amp; Reliable Processing</div>
+            <div class="featuresCardAfter">
+              <div class="featureDescription">Fast &amp; Reliable Processing</div>
+              <p>
+                Time is valuable! Reality Merge delivers real‐time results using powerful AI algorithms for quick, accurate, and effective decision‐making.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATISTICS Section -->
+    <section id="statistics" class="section statisticsSection scrollAnimate">
+      <div class="statisticsContainer">
+        <div class="statBox">
+          <h2 class="statNumber" data-target="99.9">0</h2>
+          <span class="statSymbol">%</span>
+          <p class="statLabel">Uptime</p>
+        </div>
+        <div class="statBox">
+          <h2 class="statNumber" data-target="15000">0</h2>
+          <span class="statSymbol">+</span>
+          <p class="statLabel">Decisions Analyzed</p>
+        </div>
+        <div class="statBox">
+          <h2 class="statNumber" data-target="2">0</h2>
+          <span class="statSymbol">ms</span>
+          <p class="statLabel">Avg Processing Time</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US Section -->
+    <section id="aboutUs" class="section aboutUsSection scrollAnimate">
+      <div class="aboutUsHeading">Empowering Decisions with AI</div>
+      <div class="aboutUsDescription">
+        <p>
+          In a world where decisions shape success, having the right insights at the right time can be the difference between failure and achievement. RealityMerge is an AI‐powered decision‐support platform designed to empower individuals and businesses with data‐driven insights. By combining real‐time simulations, predictive analytics, and intelligent recommendations, we eliminate uncertainty and help users make confident, well‐informed choices.
+        </p>
+      </div>
+      <div class="aboutUsContainer">
+        <div class="aboutUsCardContainer scrollAnimate">
+          <div class="aboutUsCard">
+            <div class="aboutUsCard back">
+              <div class="aboutUsCardBackContent">
+                <b class="aboutUsCardBackHeading">MISSION</b>
+                <p class="aboutUsCardBackDescription">
+                  Our mission is to revolutionize decision‐making by integrating AI‐driven insights into everyday choices, transforming uncertainty into opportunity.
+                </p>
+              </div>
+            </div>
+            <div class="aboutUsCard front">
+              <b>OUR MISSION</b>
+            </div>
+          </div>
+        </div>
+        <div class="aboutUsCardContainer scrollAnimate">
+          <div class="aboutUsCard">
+            <div class="aboutUsCard back">
+              <div class="aboutUsCardBackContent">
+                <b class="aboutUsCardBackHeading">VISION</b>
+                <p class="aboutUsCardBackDescription">
+                  We envision a future where AI enhances human intuition—making decision‐making smarter, faster, and more reliable.
+                </p>
+              </div>
+            </div>
+            <div class="aboutUsCard front">
+              <b>OUR VISION</b>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="section teamSection scrollAnimate">
+      <div class="teamHeading">Meet the Founder</div>
+      <div class="teamContainer soloContainer">
+        <div class="memberCard premiumCard">
+          <div class="memberAvatar">
+            <img src="images/mannan.jpg" alt="Mannan Pokar" class="memberPhoto">
+          </div>
+          <h3 class="memberName">Mannan Pokar</h3>
+          <p class="memberRole">Founder & Lead Innovator</p>
+          <div class="memberContact">
+            <a href="https://www.instagram.com/mannan.pokar.19" target="_blank" class="socialLink">
+              <i class="fab fa-instagram"></i> @mannan.pokar.19
+            </a>
+            <a href="tel:9082049423" class="phoneLink">
+              <i class="fas fa-phone"></i> +91 9082049423
+            </a>
+            <a href="mailto:realitymergeofficial@gmail.com" class="emailLink">
+              <i class="fas fa-envelope"></i> realitymergeofficial@gmail.com
+            </a>
+          </div>
+          <div class="memberBio">
+            Developing the future of AI-powered decision making to eliminate uncertainty and maximize human potential.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT US Section (Professional Contact Card) -->
+    <section id="contactUs" class="section contactUsSection scrollAnimate">
+      <div class="contactCard">
+        <h2 class="contactHeading">Contact Us</h2>
+        <p class="contactInfo">Email: realitymergeofficial@gmail.com</p>
+        <p class="contactInfo">Phone: 9082049423 | 9920580999</p>
+        <form id="contactForm" class="contactForm" onsubmit="return openEmailClient(event)">
+          <input type="email" id="userEmail" placeholder="Your Email" required>
+          <input type="text" id="userName" placeholder="Your Username" required>
+          <textarea id="userMessage" placeholder="Your Message" required></textarea>
+          <button type="submit" class="sendButton">Open Email Client</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Back to Top Link -->
+    <a href="#home" class="backToTop">↑ Top</a>
+
+    <script src="RealityMerge.js"></script>
+  </body>
+</html>

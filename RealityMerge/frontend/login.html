@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reality Merge - Secure Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+</head>
+<body>
+
+  <!-- Background Video -->
+  <video autoplay muted loop id="background-video">
+    <source src="RealityMergeLiveBackground.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Toast Notification -->
+  <div id="notification"></div>
+
+  <div class="container" id="container">
+    <!-- Sign Up Form -->
+    <div class="form-container sign-up">
+      <form id="signup-form">
+        <h1>Create Account</h1>
+        <!-- Name -->
+        <input type="text" placeholder="Name" data-placeholder="Name" required />
+        <!-- School Name -->
+        <input type="text" placeholder="School Name" data-placeholder="School Name" required />
+        <!-- Email -->
+        <input type="email" placeholder="Email" data-placeholder="Email" required />
+        <!-- Password with toggle in sign-up form -->
+        <div class="password-container">
+          <input type="password" placeholder="Password (READ THE INFO FIRST)" data-placeholder="Password" id="signup-password" required />
+          <span class="toggle-password" onclick="togglePassword('signup-password', this)">
+            <i class="fa fa-eye-slash"></i>
+          </span>
+          <span class="password-info">
+            <i class="fas fa-info-circle"></i>
+            <div class="info-tooltip">
+              <div class="info-item"><i class="fas fa-check"></i> 8-32 characters</div>
+              <div class="info-item"><i class="fas fa-check"></i> One uppercase letter</div>
+              <div class="info-item"><i class="fas fa-check"></i> One lowercase letter</div>
+              <div class="info-item"><i class="fas fa-check"></i> One number</div>
+              <div class="info-item"><i class="fas fa-check"></i> One special character</div>
+            </div>
+          </span>
+        </div>
+        <button type="submit" style="font-size: 12px; padding: 10px 40px;">Sign Up</button>
+        <span class="form-error" id="signup-error"></span>
+      </form>
+    </div>
+
+    <!-- Sign In Form -->
+    <div class="form-container sign-in">
+      <form id="signin-form">
+        <h1>Sign In</h1>
+        <input type="email" placeholder="Email" data-placeholder="Email" required />
+        <div class="password-container">
+          <input type="password" placeholder="Password (READ THE INFO FIRST)" data-placeholder="Password" id="signin-password" required />
+          <span class="toggle-password" onclick="togglePassword('signin-password', this)">
+            <i class="fa fa-eye-slash"></i>
+            </span>
+            <span class="password-info">
+            <i class="fas fa-info-circle"></i>
+            <div class="info-tooltip">
+              <div class="info-item"><i class="fas fa-check"></i> 8-32 characters</div>
+              <div class="info-item"><i class="fas fa-check"></i> One uppercase letter</div>
+              <div class="info-item"><i class="fas fa-check"></i> One lowercase letter</div>
+              <div class="info-item"><i class="fas fa-check"></i> One number</div>
+              <div class="info-item"><i class="fas fa-check"></i> One special character</div>
+              </div>
+            
+          </span>
+        </div>
+        <a href="#" id="forgot-link">Forgot Your Password?</a>
+        <button type="submit" style="font-size: 12px; padding: 10px 40px;">Sign In</button>
+        <span class="form-error" id="signin-error"></span>
+      </form>
+    </div>
+
+    <!-- Toggle Panels -->
+    <div class="toggle-container">
+      <div class="toggle">
+        <div class="toggle-panel toggle-left">
+          <h1>Welcome Back!</h1>
+          <p>Sign in to continue your journey.</p>
+          <button class="hidden" id="login">Sign In</button>
+        </div>
+        <div class="toggle-panel toggle-right">
+          <h1>New Here?</h1>
+          <p>Create an account and merge with reality.</p>
+          <button class="hidden" id="register">Sign Up</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div id="forgotPasswordModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Reset Password</h2>
+      <input type="email" id="forgot-email" placeholder="Enter your email" data-placeholder="Enter your email" required />
+      <input type="text" id="forgot-school" placeholder="Enter your school name" data-placeholder="Enter your school name" required />
+      <div class="password-container">
+        <input type="password" id="new-password" placeholder="Enter new password" data-placeholder="Enter new password" required />
+        <span class="toggle-password-modal" onclick="togglePassword('new-password', this)">
+          <i class="fa fa-eye-slash"></i>
+        </span>
+        <span class="password-info-forgot">
+          <i class="fas fa-info-circle"></i>
+          <div class="info-tooltip">
+            <div class="info-item"><i class="fas fa-check"></i> 8-32 characters</div>
+            <div class="info-item"><i class="fas fa-check"></i> One uppercase letter</div>
+            <div class="info-item"><i class="fas fa-check"></i> One lowercase letter</div>
+            <div class="info-item"><i class="fas fa-check"></i> One number</div>
+            <div class="info-item"><i class="fas fa-check"></i> One special character</div>
+          </div>
+        </span>
+      </div>
+      <button id="reset-password-btn" style="font-size: 12px; padding: 10px 40px;">Reset Password</button>
+      <div id="forgot-error" class="error-message"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
